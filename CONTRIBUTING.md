@@ -1,4 +1,4 @@
-# Contribuir a Guia-Git_GitHub-Socratech
+# Contribuir a la Guía Git/GitHub
 
 ¡Gracias por tu interés en contribuir a esta guía! Apreciamos las sugerencias y el interés en mejorar nuestro contenido. Aquí te explicamos cómo puedes colaborar con nosotros.
 

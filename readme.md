@@ -4,7 +4,15 @@
 
 En este repositorio dispones de una guía de uso básica sobre Git y GitHub en la que podrás aprender aspectos clave como la instalación, configuraciones, comandos más comunes, etc.
 
-**Todo lo descrito en esta guía tendrá que ser usado a través de una terminal**, pero si lo deseas Git también puede ser usado en un gran número de [interfaces gráficas](https://git-scm.com/downloads/guis).
+En los ejemplos de Git usarás la terminal. Para crear repositorios y trabajar con pull requests también usarás la interfaz web de GitHub. Si te interesa usar Git con una interfaz gráfica, consulta la [lista de clientes](https://git-scm.com/downloads/guis).
+
+El proyecto de práctica se llama **guia-git-practica**. Puedes seguirlo paso a paso o [reproducir los ejemplos de Git en tu equipo](ejemplos/reproducir.py) con Python 3 y Git instalados:
+
+```bash
+python3 ejemplos/reproducir.py ../practica-local
+```
+
+Ejecuta el comando desde la raíz de la guía y elige una carpeta que aún no exista. Allí encontrarás dos copias del proyecto, un remoto local y las salidas en `salidas.md`. Los ejemplos muestran la salida en inglés para que coincida con la del script. Las rutas, los hashes y algunos mensajes pueden variar en tu equipo. En Windows, usa `python` si tu instalación invoca Python 3 con ese nombre.
 
 El material está basado en documentación oficial de Git, diversos tutoriales y en nuestra propia experiencia como formadores.
 
@@ -32,7 +40,6 @@ Si te ha gustado esta guía guárdate el repositorio como favorito dándole a la
 7. [Preguntas frecuentes](#preguntas-frecuentes)
    - [Preguntas sobre Git](#preguntas-sobre-git)
    - [Preguntas sobre GitHub](#preguntas-sobre-github)
-8. [Sobre nosotros](#descubre-más-sobre-nosotros)
 </details>
 
 ## ¿Qué es Git?
@@ -131,7 +138,7 @@ Para **evitar estos conflictos**, Git ofrece configuraciones que permiten un man
 
 **Mac / Linux**
 
-En estos sistemas, puedes configurar Git para que mantenga los finales de línea como LF al confirmar cambios y convertirlos automáticamente en CRLF al extraerlos en un entorno Windows.
+Con `input`, Git convierte CRLF a LF al añadir cambios. Al extraer el contenido, conserva los finales de línea que estén almacenados.
 
 ```bash
 git config --global core.autocrlf input
@@ -151,11 +158,7 @@ Estas son solo algunas de las configuraciones globales que puedes realizar en Gi
 
 ### Configuración de claves SSH (Opcional)
 
-La vinculación de los repositorios con el protocolo HTTPS es la que tenemos por defecto, por lo que es muy simple de usar.
-
-Sin embargo pos **seguridad y practicidad** el protocolo SSH es **preferible hoy en día**.
-
-Esto permite que nos conectemos a GitHub sin necesidad de estar usando nuestro usuario y contraseña y nos da la posibilidad de manejar varias cuentas a la vez.
+GitHub ofrece URLs HTTPS y SSH. Con HTTPS, usa Git Credential Manager, GitHub CLI o un token si Git te solicita credenciales. Con SSH, registra primero la clave pública en tu cuenta de GitHub. [Autenticación para repositorios remotos](https://docs.github.com/es/get-started/git-basics/about-remote-repositories).
 
 La forma de realizarlo difiere ligeramente si estás usando un SO Mac, Windows o Linux, por lo que te dejo un [enlace](https://docs.github.com/es/authentication/connecting-to-github-with-ssh/about-ssh) con toda la documentación oficial al respecto.
 
@@ -175,11 +178,7 @@ Estos comandos son para sistemas **Linux**, por lo que si estás usando Windows 
 pwd
 ```
 
-```bash
-# EJEMPLO ↓
-pwd
-# /Users/sergio/Desktop/Códigos/Clases/Git
-```
+Por ejemplo, si estás en la carpeta de práctica, la ruta termina en `guia-git-practica`.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -189,10 +188,8 @@ pwd
 ls
 ```
 
-```bash
-# EJEMPLO ↓
-ls
-# prueba    readme.md
+```text
+notas.txt
 ```
 
 [⬆️ Volver a inicio](#introducción)
@@ -203,10 +200,8 @@ ls
 ls -a
 ```
 
-```bash
-# EJEMPLO ↓
-ls -a
-# .DS_Store     .git      prueba    readme.md
+```text
+.    ..    .git    notas.txt
 ```
 
 [⬆️ Volver a inicio](#introducción)
@@ -347,54 +342,36 @@ rm -r pruebas
 
 #### Crear un repositorio local
 
-Puedes crear un repositorio local en una carpeta vacía o una que ya contenga archivos con el comando ↓
+Crea una carpeta de práctica e inicia el repositorio en `main`:
 
 ```bash
-git init
+mkdir guia-git-practica
+cd guia-git-practica
+git init -b main
 ```
 
-```bash
-# EJEMPLO ↓
-
-# Crea la carpeta
-mkdir git
-# Entra a la carpeta
-cd git
-# Crea el repositorio local
-git init
-#Inicializado repositorio Git vacío en /Users/sergio/Desktop/Códigos/Clases/Git/.git/
+```text
+Initialized empty Git repository in ./guia-git-practica/.git/
 ```
 
-Esto genera una **carpeta oculta ".git"**, la cual contiene todos los datos del repositorio. Por defecto, tal y como configuramos, se creará la rama principal "main".
-
-> [!WARNING]
-> Si has creado un repositorio donde no debías puedes borrar la carpeta generada, pero siempre debes estar seguro de esto. **Borrar el repositorio hará que pierdas todo el historial de cambios y ya no se podrá recuperar.**
+La carpeta oculta `.git` almacena el historial y la configuración del repositorio. Antes de crear commits, comprueba que has configurado el nombre y el correo que quieres usar.
 
 [⬆️ Volver a inicio](#introducción)
 
 #### Ver el estado del repositorio
 
-Ya sea tras haber creado el repositorio o en cualquier otro momento, podemos usar el comando `git status`, el cual nos dará información valiosa sobre en que estado se encuentra nuestro repositorio.
-
-Para este ejemplo he creado el archivo "readme.md" y que así no nos aparezca vacío.
+Crea `notas.txt` y comprueba su estado:
 
 ```bash
-git status
+printf 'Horario: 09:00\n' > notas.txt
+git status --short
 ```
 
-```bash
-# EJEMPLO tras git init ↓
-
-git status
-# En la rama main
-# No hay commits todavía
-# Archivos sin seguimiento:
-  # (usa "git add <archivo>..." para incluirlo a lo que será confirmado)
-	# readme.md
-# no hay nada agregado al commit pero hay archivos sin seguimiento presentes (usa "git add" para hacerles seguimiento)
+```text
+?? notas.txt
 ```
 
-En este caso nos está diciendo que tenemos el archivo "readme.md" sin hacerle seguimiento y nos da una recomendación sobre cuál sería el siguiente paso y el comando a utilizar. Estas recomendaciones las hará siempre (por defecto), algo que suele venir bastante bien, pero que si no te convence lo puedes quitar en la configuración.
+`??` indica que el archivo aún no está bajo seguimiento. Usa `git status` para ver la explicación completa.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -402,35 +379,20 @@ En este caso nos está diciendo que tenemos el archivo "readme.md" sin hacerle s
 
 #### Hacer seguimiento a todos los archivos
 
-Una vez tenemos archivos en nuestro repositorio, estos deben de ser puestos en seguimiento (añadidos al área de stage). Esto es un **paso intermedio necesario antes de poder realizar un commit (versión)**.
+`git add` copia los cambios al área de preparación, también llamada *stage* o índice. El siguiente commit recoge el contenido que hayas preparado.
 
-Se suele ver como que estamos enfocando (stage) a nuestros archivos para después hacerles la fotografía (commit).
-
-En caso de querer añadir todos los archivos a la vez y estés situado en la raíz, tienes que usar el comando:
+Desde la raíz del proyecto puedes preparar todos los cambios con `git add .`. Para este ejemplo, prepara solo `notas.txt`:
 
 ```bash
-git add .
+git add -- notas.txt
+git status --short
 ```
 
-Este comando no nos dará ningún mensaje por consola, pero si usamos el comando `git status` veremos lo siguiente:
-
-```bash
-# En la rama main
-# No hay commits todavía
-# Cambios a ser confirmados:
-#  (usa "git rm --cached <archivo>..." para sacar del área de stage)
-#  nuevos archivos: readme.md
+```text
+A  notas.txt
 ```
 
-Nos informa que no hay commits creados y nos da un nuevo comando, en este caso, para revertir el paso anterior (lo veremos después). Si hubiese algún archivo sin seguimiento también nos lo indicaría.
-
-Si no estás situado en la raíz, puedes usar:
-
-```bash
-git add -A
-# o
-git add --all
-```
+La `A` indica que el archivo se añadirá en el próximo commit. Para preparar los cambios de todo el repositorio desde cualquier carpeta del proyecto, puedes usar `git add -A`. Revisa antes qué cambios entrarán en el commit.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -457,65 +419,21 @@ git add *.js
 
 #### Dejar de hacer seguimiento
 
-A veces, podemos agregar archivos al área de stage por error. Afortunadamente, Git ofrece varias maneras de eliminar estos archivos de la zona de stage sin borrarlos del sistema de archivos. Aquí podrás ver las diferencias entre los comandos disponibles:
-
-\- **Antes de realizar un commit**
-
-Si aún no has creado un commit, puedes sacar un archivo del área de stage usando el siguiente comando:
+**Quitar cambios del área de preparación.** Si el repositorio ya tiene un commit, puedes sacar los cambios de un archivo del *stage* y conservar tus ediciones:
 
 ```bash
-git rm --cached <nombre-archivo>
+git restore --staged -- notas.txt
 ```
 
-> Este comando elimina el archivo del área de stage, pero mantiene el archivo en tu directorio de trabajo. Es útil cuando deseas detener el seguimiento de un archivo que has añadido por error sin eliminarlo de tu proyecto.
+También puedes usar `git reset -- notas.txt`, que cambia el índice y conserva los archivos de trabajo. Para sacar los cambios de todos los archivos, ejecuta `git restore --staged .` desde la raíz.
 
-Alternativamente, puedes usar:
+**Dejar de seguir un archivo.** `git rm --cached` quita el archivo del índice y conserva la copia del disco. Úsalo si acabas de preparar un archivo nuevo en un repositorio sin commits, o si quieres dejar de versionar un archivo que ya estaba en el historial. En el segundo caso, el próximo commit registra la retirada del archivo.
 
 ```bash
-git reset <nombre-archivo>
+git rm --cached -- notas.txt
 ```
 
-> Este comando también elimina el archivo del área de stage, pero adicionalmente restaura el archivo en tu directorio de trabajo a su estado anterior al git add. Es útil si quieres deshacer cualquier cambio hecho después de haber añadido el archivo al stage.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Después de realizar un commit**
-
-Si ya has creado un commit, puedes revertir la adición al stage con:
-
-```bash
-git restore --staged <nombre-archivo>
-```
-
-> Este comando moderno y recomendado, **disponible desde Git 2.23**, elimina el archivo del área de stage sin afectar el estado actual del archivo en tu directorio de trabajo. Es más intuitivo y generalmente preferido para deshacer cambios de stage después de un commit.
-
-Otra opción es:
-
-```bash
-git reset <nombre-archivo>
-```
-
-> El comportamiento es similar al de `git restore --staged` en este contexto, pero git reset tiene más configuraciones avanzadas que pueden ser más complicadas de manejar. Sin embargo, en este caso simple, el resultado es el mismo.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Eliminar todos los archivos del área de stage**
-
-Si deseas sacar todos los archivos del área de stage a la vez, tienes las siguientes opciones:
-
-```bash
-git restore --staged .
-```
-
-> Este comando moderno y simple, **disponible desde Git 2.23**, elimina todos los archivos del área de stage.
-
-Antes de la introducción de git restore, la opción estándar era:
-
-```bash
-git reset
-```
-
-> Este comando también elimina todos los archivos del área de stage, pero al igual que con archivos individuales, tiene capacidades avanzadas que pueden ser innecesarias en escenarios simples.
+Si quieres continuar con el primer commit de la práctica, prepara de nuevo `notas.txt` con `git add -- notas.txt`.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -523,34 +441,34 @@ git reset
 
 #### Crear un commit
 
-Una vez hemos añadido al área de stage los archivos a los cuales queremos que Git les haga seguimiento, el siguiente paso es crear el commit (versión).
-
-Para hacerlo tenemos que usar el comando:
+Guarda los cambios que preparaste y comprueba el estado del repositorio:
 
 ```bash
-git commit -m "mensaje"
+git commit -m "Añade el horario del taller"
 ```
 
-> La bandera **-m** o **--message** nos permite introducir un **mensaje** al commit. Todos los commits tienen que llevar un mensaje describiendo los cambios. Si no usamos la bandera se nos abrirá el editor para poder introducirlo.
-
-```bash
-# EJEMPLO ↓
-
-git commit -m "first commit"
-# [main (commit-raíz) 3135119] first commit
-#  1 file changed, 448 insertions(+)
-#  create mode 100644 readme.md
+```text
+[main (root-commit) 41be3ec] Añade el horario del taller
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notas.txt
 ```
-
-En este punto, si hacemos un `git status` obtendremos que el árbol de trabajo está limpio.
 
 ```bash
 git status
-# En la rama main
-# nada para hacer commit, el árbol de trabajo está limpio
 ```
 
-Ya se han quedado grabados los cambios en la rama main del repositorio local. Estos cambios podrán ser revertidos haciendo uso de otros comandos. También tendremos comandos para ver el historial de commits y obtener información valiosa de ellos (autor, fecha...).
+```text
+On branch main
+nothing to commit, working tree clean
+```
+
+Añade un segundo commit para tener un historial con dos versiones:
+
+```bash
+printf 'Cuaderno\n' > materiales.txt
+git add -- materiales.txt
+git commit -m "Añade la lista de materiales"
+```
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -563,7 +481,7 @@ Esto hará que se realice un commit de los **archivos modificados**. Si hay alg�
 Lo más habitual es usar el comando con las dos banderas juntas. Quedaría así:
 
 ```bash
-git commit -am "segundo commit"
+git commit -am "Actualiza el horario"
 ```
 
 [⬆️ Volver a inicio](#introducción)
@@ -582,58 +500,38 @@ git commit --amend -m "mensaje modificado"
 
 #### Ver histórico de commits
 
-Una vez tengas uno o más commits podrás hacer uso del comando `git log` para ver el historial e información importante de cada uno de ellos.
-
-Veamos el resultado:
+Para ver los dos últimos commits con sus referencias, autor y fecha, ejecuta:
 
 ```bash
-git log
-
-# commit 6a09acadb40d8e01c13ea0de86e0f2d87f759bf2 (HEAD -> main)
-# Author: sergio jimenez <sjr.social@gmail.com>
-# Date:   Fri Aug 23 10:01:12 2024 +0200
-#
-#     segundo commit
-
-# commit 3ca58990e301ea0eac8e3291ae8a4bffd852f8bd
-# Author: sergio jimenez <sjr.social@gmail.com>
-# Date:   Fri Aug 23 09:57:50 2024 +0200
-#
-#     first commit
+git log --decorate -2
 ```
 
-En mi caso me enseña los 2 commits que he realizado e indica la siguiente información de cada uno de ellos:
+```text
+commit 10df5a908f0fbb0b07a62f69ca9939ffc82ba89e (HEAD -> main)
+Author: Ana Demo <ana@example.com>
+Date:   Thu Jan 1 10:00:00 2026 +0000
 
-- **Identificador único**, creado de forma aleatoria. Este identificador es útil por si en algún punto necesitas revertir tu código a un commit en concreto. En la primera línea también indica **(HEAD -> main)**. Esto quiere decir que es la versión más reciente y estoy ahí situado.
-- **Autor**, muestra el nombre y correo que indicado en la configuración.
-- **Fecha** de creación.
-- **Comentario** del commit.
+    Añade la lista de materiales
 
-Con la bandera `--graph--` mostrará el mismo resultado, pero de una forma un poco más visual, muy util cuando hay diferentes ramas.
+commit 41be3ecfa1e05a4686ae310af5b6ba435a471ed3
+Author: Ana Demo <ana@example.com>
+Date:   Thu Jan 1 10:00:00 2026 +0000
+
+    Añade el horario del taller
+```
+
+El hash identifica el commit a partir de sus datos. `HEAD -> main` indica que estás en la rama `main`, que apunta a ese commit. Puedes añadir `--oneline` para resumir el historial:
 
 ```bash
-# * commit 6a09acadb40d8e01c13ea0de86e0f2d87f759bf2 (HEAD -> main)
-# | Author: sergio jimenez <sjr.social@gmail.com>
-# | Date:   Fri Aug 23 10:01:12 2024 +0200
-# |
-# |     segundo commit
-# |
-# * commit 3ca58990e301ea0eac8e3291ae8a4bffd852f8bd
-#   Author: sergio jimenez <sjr.social@gmail.com>
-#   Date:   Fri Aug 23 09:57:50 2024 +0200
-#
-#       first commit
+git log --oneline --decorate -2
 ```
 
-Otra bandera que me resulta bastante útil es `--oneline`. Esto muestra el historial de commits con la versión corta del ID y sin datos de autor y fecha.
-
-```bash
-# 6a09aca (HEAD -> main) segundo commit
-# 3ca5899 first commit
+```text
+10df5a9 (HEAD -> main) Añade la lista de materiales
+41be3ec Añade el horario del taller
 ```
 
-> [!NOTE]
-> Para dejar de ver el historial de commits pulsa `control + z`
+Añade `--graph` cuando quieras ver cómo se bifurcan y se unen las ramas. Si el historial se abre en un paginador como `less`, pulsa `q` para salir.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -643,27 +541,23 @@ Es posible que no todos los commits que hayas creado sean correctos, por lo que 
 
 Veamos algunas de ellas:
 
-\- **Deshacer un archivo modificado**
-
-Si has estado realizando modificaciones en uno o varios archivos y finalmente decides echar marcha atrás y no guardarlas en un nuevo commit, con el comando `git restore` los podrás deshacer y que vuelvan al estado del último commit.
+**Deshacer cambios del directorio de trabajo.** `git restore` recupera la versión que está en el área de preparación. Comprueba con `git diff` las ediciones que vas a descartar.
 
 ```bash
 # Restaura ese archivo
-git restore <nombre-archivo>
+git restore -- notas.txt
 
 # Restaura todo el directorio de trabajo
 git restore .
 
 # Restaura todos los archivos con extensión .md
-git restore *.md
+git restore -- '*.md'
 ```
 
-> Este comando moderno y recomendado, **disponible desde Git 2.23**, es más intuitivo y pretende sustituir a cómo ya se podía hacer con el comando `git checkout`.
-
-Si deseas revertir los cambios a otro commit que no sea exactamente el último, lo puedes hacer así:
+Para recuperar el contenido de un commit concreto, indica el origen. Por ejemplo, `HEAD` identifica el commit actual:
 
 ```bash
-git restore --source=<commit_hash> <archivo>
+git restore --source=HEAD -- notas.txt
 ```
 
 > En ningún momento se ha visto modificado el historial de commits.
@@ -691,7 +585,7 @@ git reset --mixed <commit_hash>
 
 ```
 
-**--hard:** Mueve el puntero de la rama, deshace los cambios del área de preparación y del directorio de trabajo, borrando todos los cambios.
+**--hard:** Mueve el puntero de la rama y sobrescribe el índice y el directorio de trabajo con el contenido del commit elegido. Antes de usarlo, comprueba los cambios locales que podrías perder.
 
 ```bash
 git reset --hard <commit_hash>
@@ -704,848 +598,301 @@ git reset --soft HEAD~<n>
 ```
 
 > [!NOTE]
-> Estas son solo algunas de las formas más utilizadas para revertir cambios, pero existen otras opciones según lo que necesitemos conseguir.
+> Si el commit ya está publicado, `git revert` crea otro commit con el cambio inverso y conserva el historial compartido. Identifica el commit con `git log --oneline` y sustituye `HASH` por su identificador:
+
+```bash
+git revert HASH
+```
 
 [⬆️ Volver a inicio](#introducción)
 
 ### Repositorio remoto (GitHub)
 
-Una vez has aprendido a crear un repositorio y a crear y gestionar commits, es la hora de crear y vincular un repositorio remoto al que ir subiendo los cambios.
+Hasta aquí tienes una copia local de `guia-git-practica` con dos commits. Usa un repositorio de práctica de tu cuenta para subirlos y probar la sincronización. Si ejecutaste el script de la introducción, su archivo `salidas.md` muestra cómo se comportan estas operaciones con un remoto local.
 
-\- **Crear repositorio en GitHub**
+#### Crear el repositorio remoto
 
-Una vez accedes a GitHub e inicias sesión con tu cuenta podrás crear repositorios desde dos sitios:
+En GitHub, abre el menú **Create new…** y elige **New repository**. Usa `guia-git-practica` o elige otro nombre si ya lo tienes ocupado. Selecciona la visibilidad y deja desactivadas las opciones para añadir un README, un `.gitignore` o una licencia. Pulsa **Create repository** para crear el repositorio vacío y poder subir el historial que ya tienes.
 
-_Home_
+![Formulario de GitHub con visibilidad privada, sin README, gitignore ni licencia, y el botón Create repository](screenshots/crear-repositorio.jpg)
 
-![Captura home GitHub](screenshots/new-repository-home.png)
+Una vez creado, copia la URL HTTPS o SSH desde **Quick setup**.
 
-_Your repositories_
+![Panel Quick setup de GitHub con la opción HTTPS y la URL para copiar](screenshots/configuracion-rapida.jpg)
 
-![Captura your repositories GitHub](screenshots/new-repository-your-repositories.png)
+#### Vincular el remoto y subir los commits
 
-Al darle a botón de **New** se abre una ventana donde podrás poner:
-
-- Nombre (obligatorio).
-- Descripción.
-- Ponerlo público o privado.
-- Añadir un README.
-- Añadir un archivo .gitignore (lo veremos más adelante).
-- Añadir una licencia.
-
-![Captura crear nuevo repositorio GitHub](screenshots/New-repository.png)
-
-Para terminar hay que pulsar el botón **Create repository**. Estos datos los puedes modificar más adelante si lo deseas.
-
-Tras pulsar el botón se crea el repositorio vacío y aparece la siguiente vista:
-
-![Vista code repositorio GitHub recién creado](screenshots/empty-repository.png)
-
-En esta vista, algunas de las cosas interesantes que aparecen son:
-
-- La posibilidad de **añadir colaboradores**.
-- La **url del repositorio**, la cual necesitamos para poder hacer la vinculación con el repositorio local y/o clonarlo. Si has configurado SSH elige esa opción y si no hazlo con HTTPS.
-- **Instrucciones a seguir.** Nosotros ya tenemos creado el repositorio local, hemos añadido los archivos y creado el commit. Con `git branch -M main` renombramos la rama principal, pero no es necesario porque ya lo dejamos en la configuración global.
-- Los 2 últimos comandos si los necesitamos y son los que vamos a ver a continuación.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Vincular repositorios**
-
-Una vez creados el repositorio local y el repositorio remoto, estos ya pueden ser vinculados. Para ello usaremos el siguiente comando:
+Desde la copia local, añade la URL que copiaste. En los ejemplos, cambia `TU_USUARIO` por tu usuario y usa el nombre que hayas elegido para tu repositorio:
 
 ```bash
-git remote add origin <url-repositorio>
-```
-
-```bash
-# EJEMPLO ↓
-git remote add origin git@github-personal:sergio-jr-dev/tutorial-git.git
-```
-
-Este comando no mostrará ningún mensaje por consola, pero puedes comprobar si se ha vinculado realmente, usando el comando:
-
-```bash
+git remote add origin https://github.com/TU_USUARIO/guia-git-practica.git
 git remote -v
+git push -u origin main
 ```
 
-```bash
-#EJEMPLO ↓
-git remote -v
+`origin` es el nombre que le damos al remoto. `git remote -v` muestra sus URLs. Si ya existe un remoto llamado `origin`, revisa su URL antes de decidir si corresponde actualizarla con `git remote set-url origin URL`.
 
-# origin	git@github-personal:sergio-jr-dev/tutorial-git.git (fetch)
-# origin	git@github-personal:sergio-jr-dev/tutorial-git.git (push)
+El primer push muestra una salida parecida a esta, generada con el remoto local:
+
+```text
+To ../remoto.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
 ```
 
-Si intentas vincularlo de nuevo te saldrá el siguiente error:
+`-u` vincula la rama local `main` con `origin/main`. En el resto del ejercicio podrás usar `git push` y `git pull` desde esa rama.
+
+#### Clonar el repositorio
+
+En un repositorio con contenido, pulsa el botón verde **Code** junto a **Add file**. Elige **HTTPS** o **SSH** y usa el icono de copia junto a la URL. Ejecuta el comando desde la carpeta donde quieras crear la segunda copia:
+
+![Botón verde Code junto a Add file con el menú de clonación abierto, HTTPS seleccionado y el icono para copiar la URL](screenshots/clonar-repositorio.jpg)
 
 ```bash
-git remote add origin git@github-personal:sergio-jr-dev/tutorial-git.git
-# error: remoto origin ya existe.
+git clone https://github.com/TU_USUARIO/guia-git-practica.git copia-taller
 ```
 
-[⬆️ Volver a inicio](#introducción)
+Git crea `copia-taller` y registra el remoto como `origin`. En el resto de esta sección, vuelve a la primera copia local cuando veas un comando de sincronización.
 
-\- **Subir cambios**
+#### Descargar cambios
 
-Una vez los repositorios están vinculados, una de las cosas que podemos hacer es subir cambios. Para ello hay que usar el comando `git push` de la siguiente manera:
+En la pestaña **Code** de GitHub, usa **Add file** y **Create new file**. Crea `ubicacion.txt` con la línea `Aula 2` y confirma el cambio en `main`. En la primera copia local, ejecuta:
 
 ```bash
-git push <nombre-repositorio> <nombre-rama>
+git pull --ff-only
 ```
 
-El **nombre del repositorio** por defecto es **origin** y en este caso vamos a subir a la **rama principal main**. Quedaría así:
-
-```bash
-git push origin main
+```text
+From ../remoto
+   10df5a9..aa4570c  main       -> origin/main
+Updating 10df5a9..aa4570c
+Fast-forward
+ ubicacion.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ubicacion.txt
 ```
 
-Te saldrá un mensaje parecido a este informando de todo lo que ha subido.
+`Fast-forward` indica que Git pudo mover la rama local hasta el nuevo commit remoto sin crear un commit de fusión. Si quieres inspeccionar primero lo que llegó, ejecuta `git fetch origin` y luego `git log --oneline HEAD..origin/main`. `fetch` actualiza las referencias del remoto en tu copia. `pull` además intenta integrar esos cambios en la rama actual.
 
-```bash
-# EJEMPLO ↓
+#### Distinguir cambios locales, divergencia y conflicto
 
-git push origin main
-# Enumerando objetos: 11, listo.
-# Contando objetos: 100% (11/11), listo.
-# Compresión delta usando hasta 10 hilos
-# Comprimiendo objetos: 100% (11/11), listo.
-# Escribiendo objetos: 100% (11/11), 1.02 MiB | 8.47 MiB/s, listo.
-# Total 11 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
-# remote: Resolving deltas: 100% (1/1), done.
-# To github-personal:sergio-jr-dev/tutorial-git.git
-#  * [new branch]      main -> main
+**Cambios locales sin commit.** En tu copia edita `notas.txt` para proponer `Horario: 11:00`. En GitHub cambia esa misma línea a `Horario: 10:00` y confirma el cambio en `main`. Si haces `git pull --ff-only`, Git se detendrá antes de sobrescribir tu edición:
+
+```text
+error: Your local changes to the following files would be overwritten by merge:
+	notas.txt
 ```
 
-Si vuelves a entrar al repositorio remoto en GitHub verás que ya se han subido todos los archivos que había en el commit.
-
-![Captura repositorio de GitHub con contenido](screenshots/new-repo-with-content.png)
-
-Si usas la bandera **-u** se añadirá una referencia de seguimiento a la rama y no será necesario añadir, en este caso, `origin main`. Esto habría que hacerlo en cada rama en caso de que hubiese más y quedaría así:
+Inspecciona la edición con `git diff -- notas.txt`. En este ejercicio guárdala en un commit. También podrías apartarla temporalmente con [stash](#stash) si aún no quieres confirmarla.
 
 ```bash
+git add -- notas.txt
+git commit -m "Propone empezar a las once"
+git fetch origin
+git status --short --branch
+```
+
+**Ramas divergentes.** Cada lado tiene un commit que el otro aún no contiene:
+
+```text
+## main...origin/main [ahead 1, behind 1]
+```
+
+Si intentas subir tu commit en ese estado, verás el rechazo `non-fast-forward`:
+
+```text
+ ! [rejected]        main -> main (non-fast-forward)
+```
+
+Para el ejercicio integra con `git pull --no-rebase`, que hace un merge. `git pull --ff-only` solo permite avance rápido y se detiene ante la divergencia. `git pull --rebase` vuelve a aplicar los commits locales sobre la rama remota y cambia su identidad.
+
+**Conflicto de fusión.** Como ambos commits modificaron la misma línea, Git necesita una resolución:
+
+```bash
+git pull --no-rebase
+git status --short
+```
+
+```text
+Auto-merging notas.txt
+CONFLICT (content): Merge conflict in notas.txt
+Automatic merge failed; fix conflicts and then commit the result.
+UU notas.txt
+```
+
+Abre `notas.txt`. Entre `<<<<<<< HEAD` y `=======` está la propuesta de tu rama local. Después del separador está la versión que se está integrando:
+
+  ```text
+  <<<<<<< HEAD
+  Horario: 11:00
+  =======
+  Horario: 10:00
+  >>>>>>> 396d6a349be5b66e261b3b58fc45fe3434f162b2
+  ```
+
+Reemplaza todo el bloque por la decisión final, `Horario: 10:30`, y verifica que el archivo quede con una sola línea:
+
+```bash
+git add -- notas.txt
+git commit -m "Acuerda empezar a las diez y media"
 git push
+git status
 ```
 
-[⬆️ Volver a inicio](#introducción)
-
-\- **Clonar repositorios**
-
-Si ves un **repositorio público o uno privado al que te hayan añadido como colaborador**, tienes la opción de poder clonarlo. Esto descargará una copia del repositorio en tu máquina, por lo que tendrás ese mismo repositorio de forma local y ya vinculado al remoto.
-
-Para clonarlo tienes que acceder a la página del repositorio, darle al **botón "Code"** y elegir el método deseado. Lo más habitual es usar HTTPS o SSH, por lo que se haría de la siguiente manera:
-
-![Captura GitHub clonar repositorio](screenshots/clone-repository.png)
-
-```bash
-git clone git@github-personal:sergio-jr-dev/tutorial-git.git
-```
-
-Esto mostrará un mensaje parecido a este por la terminal:
-
-```bash
-git clone git@github-personal:sergio-jr-dev/tutorial-git.git
-
-# Clonando en 'tutorial-git'...
-# remote: Enumerating objects: 17, done.
-# remote: Counting objects: 100% (17/17), done.
-# remote: Compressing objects: 100% (14/14), done.
-# remote: Total 17 (delta 3), reused 17 (delta 3), pack-reused 0 (from 0)
-# Recibiendo objetos: 100% (17/17), 1.02 MiB | 2.18 MiB/s, listo.
-# Resolviendo deltas: 100% (3/3), listo.
-```
-
-Tras esto ya tendrás la carpeta con el repositorio en la ruta de tu ordenador donde lo hayas clonado.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Descargar cambios repositorio remoto**
-
-Cuando tienes vinculado un repositorio local con uno remoto no solo puedes subir cambios desde el local al remoto, sino que puede darse el caso de que haya cambios en el remoto y estos tengas que descargarlos al local.
-
-Esto puede pasar por varios motivos, por ejemplo, **se esté trabajando de forma colaborativa, se haya hecho alguna modificación desde GitHub, etc.**
-
-Para el ejemplo voy a hacer algo sencillo. Voy a crear un **archivo "prueba.txt" desde GitHub**.
-
-![Captura nuevo archivo GitHub](screenshots/New-File-GitHub.png)
-
-Ahora mismo el archivo "prueba.txt" está en el repositorio remoto, pero no en el local, por lo que hay que usar el comando `git pull` de la siguiente manera para descargar esos cambios.
-
-```bash
-git pull origin main
-```
-
-En este caso no hay conflictos de ningún tipo, por lo que puede hacer esa descarga sin problemas y se vería así:
-
-```bash
-#EJEMPLO ↓
-
-git pull origin main
-# remote: Enumerating objects: 4, done.
-# remote: Counting objects: 100% (4/4), done.
-# remote: Compressing objects: 100% (2/2), done.
-# remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-# Desempaquetando objetos: 100% (3/3), 998 bytes | 499.00 KiB/s, listo.
-# Desde github-personal:sergio-jr-dev/tutorial-git
-#  * branch            main       -> FETCH_HEAD
-#    e41154e..30374bd  main       -> origin/main
-# Actualizando e41154e..30374bd
-# Fast-forward
-#  prueba.txt | 1 +
-#  1 file changed, 1 insertion(+)
-#  create mode 100644 prueba.txt
-```
-
-En este caso necesito descargar de la única rama que hay (main), pero podríamos hacerlo de la que necesitemos. Si al hacer el push has usado el comando `git push -u origin main` podrás hacer la descarga únicamente poniendo `git pull`.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Resolución de conflictos**
-
-Si vas a descargar cambios de un archivo el cual también ha sido modificado en el repositorio local y no has realizado un commit, te saldrá el siguiente error:
-
-```bash
-# EJEMPLO ↓
-git pull
-
-# remote: Enumerating objects: 5, done.
-# remote: Counting objects: 100% (5/5), done.
-# remote: Compressing objects: 100% (3/3), done.
-# remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-# Desempaquetando objetos: 100% (3/3), 1019 bytes | 339.00 KiB/s, listo.
-# Desde github-personal:sergio-jr-dev/tutorial-git
-#    9efece0..52aacd7  main       -> origin/main
-# Actualizando 9efece0..52aacd7
-# error: Los cambios locales de los siguientes archivos serán sobrescritos al fusionar:
-# 	prueba.txt
-# Por favor, confirma tus cambios o guárdalos antes de fusionar.
-# Abortando
-```
-
-No es posible hacer la descarga ya que tendría que sobrescribir los cambios. Veamos cómo podemos solucionarlo.
-
-Actualmente en GitHub hay un commit creado en el cual el archivo "prueba.txt" está así:
-
-![Archivo prueba.txt en GitHub](<screenshots/New-File-GitHub(2).png>)
-
-Y el mismo archivo en VS code está así:
-
-![Archivo prueba.txt en VS Code](<screenshots/New-File-GitHub(2).png>)
-
-El mismo archivo tiene una modificación en el repositorio remoto y en el repositorio local. Ya hemos visto que si intentamos hacer un `git pull` no lo permite directamente, por lo que vamos a hacer un commit con la modificación en el repo local.
-
-```bash
-git commit -m "archivo prueba.txt"
-
-# [main 9f5124a] archivo prueba.txt
-#  3 files changed, 66 insertions(+), 3 deletions(-)
-#  create mode 100644 screenshots/New-File-GitHub.png
-```
-
-Si ahora intento subir este archivo seguiré teniendo un error, veremos que pasa:
-
-```bash
-git push
-
-# Enter passphrase for key '/Users/sergio/.ssh/id_rsa_trabajo':
-# To github-personal:sergio-jr-dev/tutorial-git.git
-#  ! [rejected]        main -> main (non-fast-forward)
-# error: falló el empuje de algunas referencias a 'github-personal:sergio-jr-dev/tutorial-git.git'
-# hint: Updates were rejected because the tip of your current branch is behind
-# hint: its remote counterpart. If you want to integrate the remote changes,
-# hint: use 'git pull' before pushing again.
-# hint: See the 'Note about fast-forwards' in 'git push --help' for details.
-```
-
-Sigue sin poder hacerse porque hay 2 commits que afectan al mismo archivo y Git recomienda hacer `git pull`, veamos:
-
-```bash
-git pull
-
-# Enter passphrase for key '/Users/sergio/.ssh/id_rsa_trabajo':
-# hint: Las ramas se han divergido y hay que especificar cómo reconciliarlas.
-# hint: Se puede hacerlo ejecutando uno de los comandos siguiente antes del
-# hint: próximo pull:
-# hint:
-# hint:   git config pull.rebase false  # fusionar
-# hint:   git config pull.rebase true   # rebasar
-# hint:   git config pull.ff only       # solo avance rápido
-# hint:
-# hint: Se puede reemplazar "git config" con "git config --global" para aplicar
-# hint: la preferencia en todos los repositorios. También se puede pasar
-# hint: --rebase, --no-rebase o --ff-only en el comando para sobrescribir la
-# hint: configuración por defecto en cada invocación.
-# fatal: Necesita especificar cómo reconciliar las ramas divergentes.
-```
-
-Parece que ya es posible, pero no por defecto. Al haber un commit en el repositorio remoto y otro en el repositorio local afectando al mismo archivo **necesitamos fusionarlos** y hay que decirle a Git cómo. Nos ofrece 3 opciones:
-
-1. **git config pull.rebase false (fusionar)**
-
-   Hace una **fusión (merge)** para integrar los cambios desde la rama remota en tu rama local.
-
-   Crea un **commit** de fusión si hay cambios en ambas ramas (local y remota). Esto significa que, si tu rama local ha tenido cambios desde la última vez que sincronizaste, Git **combinará esos cambios con los de la rama remota**, y el resultado será un commit adicional que representa la fusión de ambas historias.
-
-   Este enfoque mantiene la historia completa de ambas ramas, lo que a veces puede hacer que el historial sea un poco más complicado, ya que puede incluir commits de fusión.
-
-2. **git config pull.rebase true (rebasar)**
-
-   Hace un **rebase** en lugar de una fusión.
-
-   En lugar de combinar las historias de ambas ramas, el rebase **mueve los commits locales sobre los commits traídos de la rama remota**. Esto crea una historia lineal, como si los cambios locales hubieran ocurrido después de los cambios remotos.
-
-   El historial es más limpio y lineal, pero este enfoque **puede ser más peligroso si no se entiende bien, ya que reescribe la historia local**.
-
-3. **git config pull.ff only (solo avance rápido)**
-
-   Solo permita una fusión por avance rápido (fast-forward).
-
-   Un avance rápido **ocurre cuando los cambios de la rama remota pueden aplicarse directamente sobre tu rama local sin crear commits adicionales**. Esto solo es posible si no has hecho cambios en tu rama local desde la última vez que sincronizaste.
-
-   Este enfoque mantiene un historial limpio y directo, sin crear commits de fusión ni reescribir la historia, pero solo funciona si tu rama local no tiene commits adicionales que no estén en la rama remota.
-
-Se podría aplicar una configuración global, pero yo prefiero poder elegir en cada repositorio.
-
-En esta ocasión elegiré `git config pull.rebase false` ya que suele ser la más sencilla y la más utilizada, por lo que quedaría así.
-
-```bash
-git config pull.rebase false
-```
-
-> Aplica la configuración para este repositorio.
-
-Vuelvo a hacer `git pull` y sucede esto:
-
-```bash
-git pull
-
-# Enter passphrase for key '/Users/sergio/.ssh/id_rsa_trabajo':
-# Auto-fusionando prueba.txt
-# CONFLICTO (contenido): Conflicto de fusión en prueba.txt
-# Fusión automática falló; arregle los conflictos y luego realice un commit con el resultado.
-```
-
-Como en este caso ha sido modificado el mismo archivo en la misma línea se ha generado un **conflicto**, por lo que hay que solucionarlo en el editor.
-
-![Captura de archivo prueba.txt con conflictos](screenshots/conflict-file-prueba.png)
-
-En verde aparece el estado actual y en azul lo que he modificado desde Github. Arriba aparecen unos botones para poder elegir con qué quedarnos. En este caso será "Aceptar ambos cambios".
-
-Tras esto hay que crear un commit y subir los cambios.
-
-```bash
-# EJEMPLO ↓
-
-git add .
-
-git commit -m "resolución conflictos prueba .txt"
-# [main d03065f] resolución conflictos prueba .txt
-
-git push origin main
-# Enumerando objetos: 22, listo.
-# Contando objetos: 100% (20/20), listo.
-# Compresión delta usando hasta 10 hilos
-# Comprimiendo objetos: 100% (14/14), listo.
-# Escribiendo objetos: 100% (14/14), 215.24 KiB | 1.96 MiB/s, listo.
-# Total 14 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
-# remote: Resolving deltas: 100% (5/5), completed with 2 local objects.
-# To github-personal:sergio-jr-dev/tutorial-git.git
-#    52aacd7..d03065f  main -> main
----
-```
-
-De esta forma queda solucionado el conflicto y el archivo "prueba.txt" conserva ambas líneas.
-
-![Captura archivo prueba.txt tras solucionar conflictos](screenshots/solved-file-pueba.png)
+Al final, `git status` debe indicar que el árbol de trabajo está limpio. Si durante el conflicto decides cancelar la fusión, ejecuta `git merge --abort` antes de confirmar la resolución.
 
 [⬆️ Volver a inicio](#introducción)
 
 ### Gestión de ramas y colaboración
 
-Hasta ahora todos los cambios realizados se han hecho en un repositorio manejado por **una sola persona** y directamente en la **rama principal main**, por lo que todos los cambios se han ido realizando de manera **lineal**.
+#### Crear y listar ramas
 
-Esto puede estar bien si son proyectos propios y no muy grandes, pero si queremos ir separando el trabajo, por ejemplo, en **funcionalidades** o queremos **trabajar de forma conjunta con otros desarrolladores** es posible que necesitemos **crear nuevas ramas** para no trabajar siempre en main.
-
-Al crear nuevas ramas podremos **trabajar de forma paralela en el mismo código** sin afectar al resto, por lo que **por cada rama se creará una bifurcación**.
-
-Una vez hemos trabajado en estas nuevas ramas podremos **fusionarlas con otras o desecharlas**.
-
-Veamos todo el proceso.
-
-\- **Crear nueva rama y moverte a ella**
-
-Lo primero será crear una nueva rama, ya que por defecto solo tenemos la principal (main). Una de las formas de crear una rama sería:
-
-```bash
-git branch pruebas
-```
-
-> Con el comando `git branch` podremos crear, listar y borrar ramas. En este caso la creamos poniendo el comando seguido del nombre.
-
-Si intentas crear una rama con un nombre que ya existe recibirás el siguiente error:
-
-```bash
-# EJEMPLO ↓
-
-git branch pruebas
-# fatal: una rama llamada 'pruebas' ya existe
-```
-
-Con esto tan solo hemos creado la rama "pruebas", pero si queremos movernos a ella tenemos las siguientes opciones:
-
-```bash
-git switch pruebas
-```
-
-Al cambiarte de rama verás el siguiente mensaje:
-
-```bash
-# EJEMPLO ↓
-
-git switch pruebas
-# Cambiado a rama 'pruebas'
-```
-
-También tienes la posibilidad de cambiar entre la rama actual y la anterior de la cual venías con el comando:
-
-```bash
-git switch -
-```
-
-Si intentas cambiarte a la rama en la que estás actualmente verás el siguiente mensaje:
-
-```bash
-# EJEMPLO ↓
-
-git switch pruebas
-# Ya en 'pruebas'
-```
-
-Si intentas cambiar a una rama que no existe verás el siguiente error:
-
-```bash
-# EJEMPLO ↓
-
-git switch otra-rama
-# fatal: referencia inválida: otra-rama
-```
-
-> `git switch` es un comando moderno y recomendado, **disponible desde Git 2.23**, es más intuitivo y pretende sustituir a cómo ya se podía hacer con el comando `git checkout`.
-
-```bash
-git checkout pruebas
-```
-
-Con esto habremos cambiado a la rama "pruebas". Pero estos comandos también nos dan la posibilidad de crear una nueva rama y además movernos a ella en un solo paso.
+Una rama es una referencia que apunta a un commit. Al crearla desde `main`, las dos apuntan al mismo commit hasta que una avance. Para crear `pruebas` y pasar a ella en una sola operación, ejecuta:
 
 ```bash
 git switch -c pruebas
-```
-
-> `git switch` es un comando moderno y recomendado, **disponible desde Git 2.23**, es más intuitivo y pretende sustituir a cómo ya se podía hacer con el comando `git checkout`.
-
-```bash
-git checkout -b pruebas
-```
-
-Con estos 2 últimos comandos creamos una rama y nos cambiamos directamente a ella.
-
-[⬆️ Volver a inicio](#introducción)
-
-\- **Listar ramas**
-
-Una vez hay más de una rama creada es posible que te interese listarlas para ver cuáles hay y cuál es la rama actual. Para ello tan solo hay que usar:
-
-```bash
 git branch
 ```
 
-Esto te mostrará el listado de ramas y con un \* te indica la rama actual.
+```text
+  main
+* pruebas
+```
+
+El asterisco indica la rama actual. Si quieres consultarla sin listar todas, usa `git branch --show-current`. Con `git branch pruebas` crearías la rama sin cambiar a ella. Para cambiar a una rama existente usa `git switch pruebas`. `git switch -` vuelve a la rama anterior. En versiones antiguas de Git puedes usar `git checkout -b pruebas` para crear la rama y cambiar a ella, o `git checkout pruebas` para cambiar a una existente.
+
+#### Ver cómo divergen dos ramas
+
+Desde `pruebas`, crea un archivo de ejercicios y guarda el cambio. Luego vuelve a `main` y añade la agenda:
 
 ```bash
-#EJEMPLO ↓
+printf 'Primer commit y ramas\n' > ejercicios.txt
+git add -- ejercicios.txt
+git commit -m "Añade ejercicios del taller"
 
-git branch
-#  main
-# * pruebas
+git switch main
+printf 'Bienvenida y práctica\n' > agenda.txt
+git add -- agenda.txt
+git commit -m "Añade la agenda del taller"
+
+git log --graph --oneline --decorate --branches -3
 ```
 
-Si directamente lo único que quieres ver es cuál es la rama actual, puedes usar el comando:
-
+```text
+* 817258c (HEAD -> main) Añade la agenda del taller
+| * af748e6 (pruebas) Añade ejercicios del taller
+|/
+*   05ae51d (origin/main, origin/HEAD) Acuerda empezar a las diez y media
+|\
 ```
-git branch --show-current
-```
 
-[⬆️ Volver a inicio](#introducción)
-
-\- **Trabajando con ramas**
-
-Ha llegado el momento de trabajar con ramas. Para ello he empezado el repositorio de 0 con un solo commit y he creado la rama "pruebas". El proceso ha sido el siguiente:
+`main` tiene la agenda y `pruebas` tiene los ejercicios. Para incorporar los ejercicios, quédate en `main` y fusiona `pruebas`:
 
 ```bash
-# EJEMPLO ↓
-
-git init
-# Inicializado repositorio Git vacío en /Users/sergio/Desktop/Códigos/Clases/Git/Tutorial/.git/
-git add.
-git commit -m "first commit"
-# [main (commit-raíz) 4edc7e7] first commit
-#  1 file changed, 4 insertions(+)
-#  create mode 100644 prueba.txt
-git switch -c pruebas
-# Cambiado a nueva rama 'pruebas'
+git merge --no-edit pruebas
 ```
 
-Si hago un `git log` podremos ver como HEAD está tanto en al rama "main" como en la rama "pruebas", ya que ambas comparten en el mismo commit "first commit".
-
-```bash
-# EJEMPLO ↓
-
-git log --graph
-# * commit 4edc7e7864e278c9cd063aaf60fd9610c2897a50 (HEAD -> pruebas, main)
-#   Author: sergio jimenez <sjr.social@gmail.com>
-#   Date:   Thu Sep 5 13:29:06 2024 +0200
-#
-#       first commit
+```text
+Merge made by the 'ort' strategy.
+ ejercicios.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 ejercicios.txt
 ```
 
-Lo único que hay actualmente en el repositorio y que comparten ambas ramas en el archivo "prueba.txt" el cual se encuentra así:
-
-![Archivo pruebas.txt](screenshots/solved-file-pueba.png)
-
-Ahora voy a crear un nuevo archivo desde la rama "pruebas" llamado "archivo2.txt" y voy a hacer un nuevo commit añadiéndolo. También voy a volver a la rama "main" para crear el archivo "archivo3.txt" y hacer un nuevo commit.
+Después de la fusión, puedes avanzar `pruebas` hasta el commit de `main`. Si esa rama aún te sirve, actualízala así:
 
 ```bash
-# EJEMPLO ↓
-
-git add .
-git commit -m "añadido archivo archivo2.txt"
-# [pruebas 2f45b17] añadido archivo archivo2.txt
-#  1 file changed, 1 insertion(+)
-#  create mode 100644 archivo2.txt
-git switch -
-# Cambiado a rama 'main'
-git add .
-git commit -m "añadido archivo archivo3.txt"
-# [main 989b01e] añadido archivo archivo3.txt
-#  1 file changed, 1 insertion(+)
-#  create mode 100644 archivo3.txt
-```
-
-De esta manera ahora en la rama "main" está el archivo "prueba.txt" y el archivo "archivo3.txt", pero no está el archivo "archivo2.txt".
-
-Y en la rama "pruebas" está el archivo "prueba.txt" y el archivo "archivo2.txt", pero no está el archivo "archivo3.txt".
-
-Por lo que el primer commit "first commit" era compartido por ambas ramas, pero ahora cada rama tiene un nuevo commit y estas han divergido y se ve así.
-
-![Gráfico que muestra 2 ramas divergidas](screenshots/branches-graph.png)
-
-Si estamos de acuerdo con el contenido añadido en la rama "pruebas" sería la hora de hacer un merge (fusionar) y así poder trasladar el archivo "archivo2.txt" a la rama "main".
-
-Para ello podemos hacerlo desde git con el comando `git merge` o hacer una PR al repositorio remoto y gestionarlo desde GitHub. Ahora lo haremos la primera opción.
-
-Para ello confirmo que estoy en la rama "main" y si no me muevo a ella, para después hacer un merge de la rama "pruebas".
-
-```bash
-# EJEMPLO ↓
-
-git branch --show-current
-# main
-git merge pruebas
-# ayuda: Esperando que tu editor cierre el archivo Merge made by the 'ort' strategy.
-#  archivo2.txt | 1 +
-#  1 file changed, 1 insertion(+)
-#  create mode 100644 archivo2.txt
-```
-
-Para hacer el merge Git hará otro commit que incluya todos los cambios, por lo que se abre el editor para modificar el mensaje.
-
-Si hubiese conflictos los podríamos solucionar como vimos en la sección de repositorios remotos.
-
-Ahora en la rama "main" tenemos el archivo "archivo2.txt" que se creó en la rama "pruebas". Ahora podríamos borrar la rama "pruebas" si ya no hay más cambios a realizar o podemos hacer un merge para que traiga el archivo "archivo3.txt" de main.
-
-En mi caso voy a hacer el merge, ya que quiero volver a añadir cambios para esta vez hacer una PR y hacer el merge desde el repositorio remoto en GitHub.
-
-```bash
-git switch -
-# Cambiado a rama 'pruebas'
-git merge main
-# Actualizando 2f45b17..2cfe5f0
-# Fast-forward
-#  archivo3.txt | 1 +
-#  1 file changed, 1 insertion(+)
-#  create mode 100644 archivo3.txt
-```
-
-Una vez tengo ambas ramas con la misma información, voy a subir los cambios de "main" al repositorio remoto para después añadir cambios desde "pruebas".
-
-```bash
-# EJEMPLO ↓
-
-git switch -
-# Cambiado a rama 'main'
+git switch pruebas
+git merge --ff-only main
 git push origin main
-# Enumerando objetos: 9, listo.
-# Contando objetos: 100% (9/9), listo.
-# Compresión delta usando hasta 10 hilos
-# Comprimiendo objetos: 100% (6/6), listo.
-# Escribiendo objetos: 100% (8/8), 787 bytes | 787.00 KiB/s, listo.
-# Total 8 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
-# remote: Resolving deltas: 100% (2/2), done.
-# To github-personal:sergio-jr-dev/ejemplos-git.git
-#    4edc7e7..2cfe5f0  main -> main
-git switch -
-# Cambiado a rama 'pruebas'
 ```
 
-Una vez subidos los cambios de la rama "main" al repositorio remoto podemos comprobar que todo está ok y seguir haciendo cambios en la rama "pruebas".
+#### Abrir una pull request
 
-![Vista repositorio ejemplos-git en GitHub](screenshots/repo-ejemplos-git.png)
-
-Por ejemplo, voy a editar el archivo "archivo3.txt" que actualmente está así:
-
-![Archivo archivo3.txt](screenshots/file-archivo3.png)
-
-Y le voy a añadir una nueva línea de código debajo de la línea uno, por lo que no generará conflicto alguno. El archivo quedaría así:
-
-![Archivo archivo3.txt](<screenshots/file-archivo3(2).png>)
-
-Ahora haré un nuevo commit con este cambio y haré un `git push` a la rama "pruebas" para fusionarla desde GitHub.
+Una pull request, o PR, propone integrar los cambios de una rama en otra. Desde `main`, crea una rama para añadir el portátil a la lista y publícala:
 
 ```bash
-# EJEMPLO ↓
-
-git add .
-git commit -m "modificado archivo3.txt"
-# [pruebas aed6430] modificado archivo3.txt
-#  1 file changed, 2 insertions(+), 1 deletion(-)
-git push origin pruebas
-# Enumerando objetos: 5, listo.
-# Contando objetos: 100% (5/5), listo.
-# Compresión delta usando hasta 10 hilos
-# Comprimiendo objetos: 100% (3/3), listo.
-# Escribiendo objetos: 100% (3/3), 381 bytes | 381.00 KiB/s, listo.
-# Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-# remote:
-# remote: Create a pull request for 'pruebas' on GitHub by visiting:
-# remote:      https://github-personal:sergio-jr-dev/ejemplos-git/pull/new/pruebas
-# remote:
-# To github-personal:sergio-jr-dev/ejemplos-git.git
-#  * [new branch]      pruebas -> pruebas
+git switch main
+git switch -c guia-materiales
+printf 'Cuaderno\nPortátil\n' > materiales.txt
+git add -- materiales.txt
+git commit -m "Añade el portátil a la lista"
+git push -u origin guia-materiales
 ```
 
-Ya se han subido los cambios a la rama remota "pruebas", por lo que es hora de ir a GitHub y ver cómo hacer la PR y el merge.
+En GitHub, abre **Pull requests** y selecciona **New pull request**. Confirma que la rama de destino (**base**) es `main` y la rama con cambios (**compare**) es `guia-materiales`. Añade un título y una descripción y pulsa **Create pull request**. En **Files changed**, comprueba que el diff muestra la línea añadida:
 
-Al entrar al repositorio aparecerá un banner con un botón **"Compare & pull request"**. Veamos que sucede al hacer clic en él.
+![Pull request de guia-materiales hacia main con Files changed seleccionado y la línea Portátil añadida a materiales.txt](screenshots/revisar-pull-request.jpg)
 
-![Vista repo GtHub con botón de hacer PR](screenshots/pr-github.png)
+Si tu rol y las reglas del repositorio lo permiten, vuelve a la vista principal de la PR y usa el botón de fusión disponible. Para incorporar el resultado a tu copia local, vuelve a `main` y ejecuta `git pull --ff-only`.
 
-Se nos mostrará la siguiente vista en la que podemos ver cosas como:
+#### Resolver un conflicto en una pull request
 
-- Comparar entre 2 ramas. En este caso ya nos aparece que será desde la rama "pruebas" a la rama "main", pero se puede cambiar.
-- Título del commit.
-- Descripción del commit.
-- Cambios realizados.
+Para preparar otro conflicto, actualiza `main` y crea una rama que proponga un horario distinto:
 
-![Vista para hacer PR en un repo de GitHub](<screenshots/pr-github(2).png>)
+```bash
+git switch main
+git pull --ff-only
+git switch -c guia-horario
+printf 'Horario: 12:00\n' > notas.txt
+git commit -am "Propone empezar a las doce"
+git push -u origin guia-horario
+```
 
-También volvemos a tener otro botón de color verde **"Create pull request"** para crear la PR. En este caso lo podemos hacer directamente, pero también es posible que en otros proyectos tenga que ser revisada por alguien más y te la tengan que aceptar.
+Desde la web de GitHub, edita la misma línea en `main` para proponer otra hora, por ejemplo `10:45`. Abre la PR desde `guia-horario` hacia `main`. GitHub señala el conflicto antes de fusionar:
 
-![Vista para hacer un merge desde GitHub](screenshots/merge-pr-github.png)
+![Aviso de conflicto en la pull request con el botón Resolve conflicts](screenshots/pull-request-conflicto.jpg)
 
-Aquí si no hay conflictos para solucionar saldrá el botón **"Merge pull request"** para hacer el merge. Si hay conflictos los podremos solucionar desde GitHub (lo veremos después) o desde el editor (lo hemos visto en la sección de repositorios remotos).
+Para un conflicto que pueda resolverse en la web, pulsa **Resolve conflicts**. Edita el contenido que debe conservarse, quita los marcadores y selecciona **Mark as resolved**. Al pulsar **Commit merge**, GitHub integra la rama de destino en la rama de la PR. Revisa de nuevo el diff antes de fusionar la PR. [Resolver un conflicto de fusión en GitHub](https://docs.github.com/es/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github).
 
-![Vista para confirmar un merge desde GitHub](<screenshots/merge-pr-github(2).png>)
+![Editor con dos propuestas de horario en notas.txt y el botón Mark as resolved desactivado mientras quedan marcadores](screenshots/editor-conflictos.jpg)
 
-Por último nos vuelve a dejar modificar título y descripción del commit y aparece el botón **"Confirm merge"**.
+Si GitHub no habilita el editor, integra `origin/main` en la rama de la PR desde tu equipo, resuelve los archivos, confirma la resolución y sube los cambios de esa rama.
 
-Una vez confirmado nos da la opción de borrar la rama y los cambios ya se habrán fusionado con los de la rama "main".
+#### Borrar una rama
 
-![Vista de confirmación de merge desde GitHub](<screenshots/merge-pr-github(3).png>)
+Cuando ya no necesites una rama, cámbiate antes a otra. `git branch -d` aplica la comprobación de fusión con la rama que sigue o, si no tiene una, con la rama actual. Antes de recurrir al borrado forzado con `-D`, compara los commits y comprueba que realmente puedes prescindir de la rama.
 
-![Vista archivo archivo3.txt modificado en GitHub tras merge](screenshots/file-archivo3-modify.png)
+```bash
+git switch main
+git branch -d pruebas
+```
+
+Si ya integraste `guia-materiales` y GitHub aún muestra esa rama remota, puedes borrarla desde la página de la PR o ejecutar:
+
+```bash
+git push origin --delete guia-materiales
+```
 
 [⬆️ Volver a inicio](#introducción)
-
-Ahora haré una modificación que genere un conflicto. Voy a modificar el archivo "pruebas.txt" y tanto desde "main" como desde pruebas añadiré nuevo código en la línea 6. El archivo queda así:
-
-Main:
-![Captura archivo pruebas.txt](screenshots/file-pruebas-modify.png)
-
-Pruebas:
-![Captura archivo pruebas.txt](<screenshots/file-pruebas-modify(2).png>)
-
-Ambos archivos tienen nuevo código en la misma línea. Primero modifico el archivo y creo el commit en "main" y lo subo al repo remoto. Luego modifico archivo y creo el commit en "pruebas" y lo subo al repo remoto.
-
-Ahora vayamos a GitHub a realizar la PR y el merge a ver qué sucede.
-
-Al ir a confirmar el merge nos sale la misma pantalla de antes, pero el botón **"Merge pull request"** está deshabilitado y sale un nuevo botón **"Resolve conflicts"** en el que tenemos que hacer clic.
-
-![Vista para hacer merge con conflictos desde GitHub](screenshots/pr-conflict-github.png)
-
-En este caso solo tenemos conflictos en un archivo. Si son pocos conflictos se podrán solucionar desde GitHub, pero si hay muchos es posible que te obligue a solucionarlos desde el editor.
-
-![Vista del archivo prueba.txt en GitHub con conflictos](screenshots/file-pruebas-conflict.png)
-
-Sale indicado con comentarios lo introducido en la rama "main" y en la rama "pruebas". En este caso quiero mantener las líneas 7 y 9 y borraré los comentarios de las líneas 6, 8 y 10. Tras esto se habilita el botón **"Mark as resolver"**.
-
-![Vista del archivo prueba.txt en GitHub con conflictos resueltos](<screenshots/file-pruebas-conflict(2).png>)
-
-Una vez marcados todos los conflictos como resueltos se habilita el botón **"Commit merge"**.
-
-![Vista del archivo prueba.txt en GitHub con conflictos resueltos](<screenshots/file-pruebas-conflict(3).png>)
-
-Y ahora ya se habilita de nuevo el botón **"Merge pull request"** para finalizar el merge.
-
-![Pantalla para hacer merge en GitHub](<screenshots/merge-pr-github(4).png>)
-
-Con esto ya sabes cómo hacer merge desde Git y desde GitHub con una PR y cómo solucionar conflictos tanto desde el editor como desde GitHub.
-
-Veamos el siguiente paso.
-
-\- **Borrar una rama**
-
-Normalmente, una vez hayas acabado de trabajar en una rama querrás borrarla. Si no hay modificaciones pendientes puedes usar el comando:
-
-```bash
-git branch -d <nombre-rama>
-```
-
-> Para poder borrar una rama tendrás que asegurarte de que no estás en ella.
-
-Si hay cambios pendientes de hacer merge te saldrá el siguiente aviso y te dirá que uses la bandera **-D** para forzar el borrado.
-
-```bash
-# EJEMPLO ↓
-
-git branch -d pruebas
-# error: the branch 'pruebas' is not fully merged
-# hint: If you are sure you want to delete it, run 'git branch -D pruebas'
-# hint: Disable this message with "git config advice.forceDeleteBranch false"
-```
-
-Una vez eliminada correctamente te saldrá lo siguiente.
-
-```bash
-# EJEMPLO ↓
-
-git branch -D pruebas
-# Eliminada la rama pruebas (era d6d7d1b).
-```
-
-Si también deseas borrar la rama remota puedes hacerlo directamente desde Github o con el comando:
-
-```bash
-git push origin --delete <nombre-rama>
-```
-
-```bash
-# EJEMPLO ↓
-
-git push origin --delete pruebas
-# Enter passphrase for key '/Users/sergio/.ssh/id_rsa_trabajo':
-# To github-personal:sergio-jr-dev/ejemplos-git.git
-#  - [deleted]         pruebas
-```
 
 ### Herramientas de productividad
 
 #### Stash
 
-- **¿Qué es?**
-
-En múltiples ocasiones te encontrarás en la situación de tener que cambiar de rama pero no quieres perder los cambios que tienes en la rama actual y todavía no quieres hacer commit. Stash te permite guardar estos cambios temporalmente y volver a ellos más tarde.
-
-- **Guardar cambios en stash**
-
-Para guardar los cambios en stash puedes usar el comando:
+`git stash` guarda temporalmente los cambios pendientes. Por ejemplo, después de integrar los cambios del taller, añade el cierre a `agenda.txt` y aparta la edición para retomarla después:
 
 ```bash
-git stash
-```
-
-```bash
-# EJEMPLO ↓
-
-git stash
-# Saved working directory and index state WIP on pruebas: 25bf41c <previous-commit-message>
-```
-
-Con esto se guardan los cambios en una pila y te deja la rama en el estado en el que estaba antes de hacer los cambios.
-
-> [!IMPORTANT]
-> Cuidado si tienes archivos nuevos a guardar en stash, ya que no se guardarán usando el comando anterior y para ello tendrás que usar el comando:
-
-```bash
-git stash -u
-```
-
-> [!IMPORTANT]
-> Si borras el repositorio local o la rama sin volver a recuperar los cambios, perderás los cambios guardados en el stash.
-
-- **Ver los cambios en stash**
-
-Si guardas varios stashes puedes verlos con el comando:
-
-```bash
+git switch main
+printf 'Bienvenida, práctica y cierre\n' > agenda.txt
+git stash push -m "Cambios en la agenda"
 git stash list
 ```
 
-```bash
-# EJEMPLO ↓
-
-git stash list
-# stash@{0}: WIP on pruebas: <previous-commit-message>
+```text
+Saved working directory and index state On main: Cambios en la agenda
+stash@{0}: On main: Cambios en la agenda
 ```
 
-- **Guardar stash con mensaje**
+`git stash` también sirve como forma corta de `git stash push`. Añade `-u` cuando quieras incluir los archivos sin seguimiento. Para inspeccionar un stash, usa `git stash show -p 'stash@{0}'`.
 
-Pero guardar varios stashes sin ponerles un mensaje puede ser lioso, ya que git le añade uno de forma automática, el cual no nos ayudará a identificar de forma correcta qué cambios almacenamos en cada uno.
-
-Lo ideal es guardarlos con un mensaje propio usando el comando:
+Recupera el último stash con `git stash pop`. Si la aplicación tiene éxito, Git retira esa entrada de la lista. Usa `git stash apply` para recuperar los cambios conservando la entrada. Para escoger una entrada concreta, localízala con `git stash list` y pásala al comando:
 
 ```bash
-git stash -m "<mensaje>"
+git stash apply 'stash@{0}'
 ```
 
-```bash
-# EJEMPLO ↓
-
-git stash -m "cambios en pruebas"
-# Saved working directory and index state On pruebas: cambios en pruebas
-
-git stash list
-# stash@{0}: On pruebas: cambios en pruebas
-```
-
-- **Recuperar los cambios en stash**
-
-Para volver a recuperar los cambios puedes usar el comando:
-
-```bash
-git stash pop
-```
-
-> [!NOTE]
-> Esto recupera los cambios del último stash y los aplica en la rama actual, borrando el stash.
-
-Si quieres recuperar los cambios pero no quieres borrar el stash, puedes usar el comando:
-
-```bash
-git stash apply
-```
-
-Para recuperar un stash en concreto puedes usar el comando:
-
-```bash
-git stash pop stash@{<numero>}
-```
-
-o
-
-```bash
-git stash apply stash@{<numero>}
-```
+Los stashes son locales al repositorio. Antes de borrar una copia local, revisa si tiene trabajo guardado con `git stash list`.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -1595,17 +942,26 @@ Por ejemplo, no se recomienda subir la carpeta "node_modules" o los archivos de 
 Para **ignorar archivos en un repositorio en concreto**, tan solo tienes que crear un archivo ".gitignore" y añadir en él lo que quieres ignorar. Por ejemplo:
 
 ```
-node_modules # La carpeta node_modules
-.env # Fichero .env con variables de entorno
-.DS_Store # Archivo de Mac OS
-*.log # Todos los ficheros con extensión .log
+# Dependencias y configuración local
+node_modules/
+.env
+
+# Archivos del sistema y registros
+.DS_Store
+*.log
 ```
 
 Hay muchos patrones para ignorar archivos y carpetas, os dejo un [artículo de Atlassian donde explican todas las opciones](https://www.atlassian.com/es/git/tutorials/saving-changes/gitignore).
 
 Si lo prefieres también puedes crear el archivo .gitignore con un [generador](https://www.toptal.com/developers/gitignore).
 
-> En VS code los archivos ignorados saldrán en gris.
+Para comprobar qué regla se aplica a un archivo, usa `git check-ignore -v`:
+
+```bash
+git check-ignore -v .env
+```
+
+Estas reglas se aplican a archivos sin seguimiento. Si ya confirmaste un archivo y quieres conservarlo solo en tu equipo, retíralo del índice con `git rm --cached -- nombre-del-archivo` antes del siguiente commit.
 
 También es posible **ignorar archivos de manera global** en todos los repositorios. Para ello debes crear el archivo .gitignore_global en la raíz del sistema `~/.gitignore_global` con los patrones de los archivos que quieras ignorar y añadirlo en la configuración de Git con el comando `git config --global core.excludesfile ~/.gitignore_global`.
 
@@ -1654,7 +1010,7 @@ También es posible **ignorar archivos de manera global** en todos los repositor
 <details>
   <summary>¿Qué es el “merge” y el “rebase”?</summary>
 
-- `git merge` combina dos ramas, creando un commit de fusión. `git rebase` integra cambios de una rama a otra reescribiendo el historial, lo que da como resultado un historial más lineal.
+- `git merge` integra los cambios de otra rama. Puede avanzar la rama actual o crear un commit de fusión. `git rebase` vuelve a aplicar los commits de una rama sobre otra base, lo que cambia sus identificadores.
 </details>
 
 <details>
