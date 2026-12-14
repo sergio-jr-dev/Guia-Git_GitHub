@@ -16,8 +16,6 @@ Ejecuta el comando desde la raíz de la guía y elige una carpeta que aún no ex
 
 El material está basado en documentación oficial de Git, diversos tutoriales y en nuestra propia experiencia como formadores.
 
-Si te ha gustado esta guía guárdate el repositorio como favorito dándole a la ⭐️ y compártela con tus conocidos.
-
 <details>
   <summary style='font-weight: bold'>Tabla de contenidos</summary>
 
@@ -48,8 +46,6 @@ Git es un sistema de **control de versiones**, una herramienta que los desarroll
 
 Con Git, puedes **guardar diferentes versiones** de tu proyecto, **revertir a versiones anteriores** si algo sale mal, y **trabajar en equipo de manera más eficiente**. Cada cambio que haces se registra en un historial, lo que te permite ver qué modificaciones se han hecho, cuándo, y por quién.
 
-Git es especialmente útil cuando se trabaja en **proyectos de programación colaborativos**, ya que facilita la integración de aportes de diferentes personas sin que se pierdan cambios o se generen conflictos en el código.
-
 [⬆️ Volver a inicio](#introducción)
 
 ## ¿Qué es GitHub?
@@ -63,8 +59,6 @@ Con GitHub, puedes:
 - **Hacer un seguimiento de los cambios** realizados en el código.
 - **Revertir a versiones anteriores** si es necesario.
 - **Trabajar en equipo** de manera más eficiente.
-
-GitHub es especialmente útil cuando se trabaja en **proyectos de programación colaborativos**, ya que facilita la integración de aportes de diferentes personas sin que se pierdan cambios o se generen conflictos en el código.
 
 [⬆️ Volver a inicio](#introducción)
 
@@ -211,7 +205,7 @@ ls -a
 #### Moverte a otra carpeta
 
 ```bash
-cd <nombre-carpeta>
+cd pruebas
 ```
 
 ```bash
@@ -230,8 +224,10 @@ cd ../.. # Sale 2 carpetas
 
 #### Crear una carpeta
 
+Cambia `pruebas` por el nombre que quieras usar.
+
 ```bash
-mkdir <nombre-carpeta>
+mkdir pruebas
 ```
 
 > [!IMPORTANT]
@@ -242,7 +238,7 @@ mkdir <nombre-carpeta>
 #### Crear un archivo
 
 ```bash
-touch <nombre-archivo>
+touch prueba.txt
 ```
 
 [⬆️ Volver a inicio](#introducción)
@@ -250,7 +246,7 @@ touch <nombre-archivo>
 #### Ver contenido de un archivo
 
 ```bash
-cat <nombre-archivo>
+cat prueba.txt
 ```
 
 [⬆️ Volver a inicio](#introducción)
@@ -258,7 +254,7 @@ cat <nombre-archivo>
 #### Editar un archivo
 
 ```bash
-nano <nombre-archivo>
+nano prueba.txt
 ```
 
 > Existen diferentes editores como **nano**, **vim** o **gedit**.
@@ -277,8 +273,10 @@ code .
 
 #### Borrar archivos
 
+Usa un archivo de prueba que puedas borrar.
+
 ```bash
-rm <nombre-archivo>
+rm prueba.txt
 ```
 
 > Si intentas borrar un archivo inexistente, recibirás un mensaje de error.
@@ -315,11 +313,7 @@ rm -i prueba.txt
 
 #### Borrar carpetas
 
-```bash
-rm -r <nombre-carpeta>
-```
-
-> Este comando borra la carpeta y todo su contenido.
+Usa una carpeta de prueba. El comando borra la carpeta y todo su contenido.
 
 ```bash
 # EJEMPLO ↓
@@ -402,12 +396,12 @@ Puede darse el caso de que no queramos hacer seguimiento de todos los archivos a
 
 ```bash
 # Añade el archivo indicado
-git add <nombre-archivo>
+git add -- notas.txt
 ```
 
 ```bash
 # Añade los archivos indicados
-git add <nombre-archivo> <nombre-archivo-2>
+git add -- notas.txt materiales.txt
 ```
 
 ```bash
@@ -570,31 +564,30 @@ En el apartado anterior hemos visto cómo deshacer modificaciones de un archivo 
 
 > En esta ocasión si se modificará el historial de commits.
 
-Para ello vamos a usar el comando `git reset`y vamos a ver diferentes modos de usarlo según lo que queramos conseguir:
+Usa `git reset` para mover la rama. Los tres comandos son alternativas y usan `HEAD~1` para indicar el commit anterior. Puedes sustituirlo por el hash del commit al que quieras volver.
 
 **--soft:** Mueve el puntero de la rama al commit especificado, pero mantiene los cambios en el área de stage.
 
 ```bash
-git reset --soft <commit_hash>
+git reset --soft HEAD~1
 ```
 
 **--mixed (por defecto):** Mueve el puntero de la rama y deshace los cambios del área de preparación, pero deja los cambios en el directorio de trabajo.
 
 ```bash
-git reset --mixed <commit_hash>
-
+git reset --mixed HEAD~1
 ```
 
 **--hard:** Mueve el puntero de la rama y sobrescribe el índice y el directorio de trabajo con el contenido del commit elegido. Antes de usarlo, comprueba los cambios locales que podrías perder.
 
 ```bash
-git reset --hard <commit_hash>
+git reset --hard HEAD~1
 ```
 
-Si en vez de indicar el hash del commit queremos indicar que retroceda un nº exacto de veces, podemos hacerlo de la siguiente manera, donde n es el nº de commits a retroceder.
+Para retroceder dos commits, usa `HEAD~2`.
 
 ```bash
-git reset --soft HEAD~<n>
+git reset --soft HEAD~2
 ```
 
 > [!NOTE]
@@ -906,16 +899,7 @@ Por eso, lo ideal es crear alias para los comandos más utilizados, para que pue
 
 - **¿Cómo crear alias?**
 
-Para crear alias puedes usar el comando de configuración de git:
-
-```bash
-git config --global alias.[nombre-alias] "<comando>"
-```
-
-> [!NOTE]
-> [nombre-alias] es el nombre que le quieres dar al alias y [comando] es el comando que quieres ejecutar.
-
-Por ejemplo, si quieres crear un alias para el comando "git status", puedes usar el siguiente comando:
+En este ejemplo, `st` es el nombre del alias y `status` es el comando que ejecutará.
 
 ```bash
 git config --global alias.st "status"
@@ -961,7 +945,7 @@ Para comprobar qué regla se aplica a un archivo, usa `git check-ignore -v`:
 git check-ignore -v .env
 ```
 
-Estas reglas se aplican a archivos sin seguimiento. Si ya confirmaste un archivo y quieres conservarlo solo en tu equipo, retíralo del índice con `git rm --cached -- nombre-del-archivo` antes del siguiente commit.
+Estas reglas se aplican a archivos sin seguimiento. Si ya añadiste `.env` al historial, usa `git rm --cached -- .env` y confirma el cambio para dejar de seguirlo y conservar la copia local. Las versiones anteriores siguen en el historial. Si publicaste una credencial, revócala o rótala.
 
 También es posible **ignorar archivos de manera global** en todos los repositorios. Para ello debes crear el archivo .gitignore_global en la raíz del sistema `~/.gitignore_global` con los patrones de los archivos que quieras ignorar y añadirlo en la configuración de Git con el comando `git config --global core.excludesfile ~/.gitignore_global`.
 
@@ -1016,13 +1000,13 @@ También es posible **ignorar archivos de manera global** en todos los repositor
 <details>
   <summary>¿Cómo puedo deshacer cambios en Git?</summary>
 
-- Puedes usar `git reset`, `git checkout` o `git revert`, dependiendo de si deseas deshacer un commit, descartar cambios en archivos o revertir cambios específicos.
+- Usa `git restore` para descartar cambios en un archivo, `git reset` para mover la rama a un commit anterior o `git revert` para deshacer un commit publicado mediante otro commit. Consulta [Revertir cambios](#revertir-cambios).
 </details>
 
 <details>
   <summary>¿Qué es un conflicto en Git?</summary>
 
-- Un conflicto ocurre cuando dos desarrolladores modifican la misma línea de código de manera diferente.
+- Un conflicto ocurre cuando Git necesita que decidas cómo combinar los cambios. Consulta el [ejemplo de conflicto de fusión](#distinguir-cambios-locales-divergencia-y-conflicto).
 </details>
 
 <details>
@@ -1073,7 +1057,7 @@ También es posible **ignorar archivos de manera global** en todos los repositor
 <details>
   <summary>¿Qué es un “gist” en GitHub?</summary>
 
-- Un gist es una manera rápida de compartir fragmentos de código o archivos a través de GitHub, que puede ser público o privado.
+- Un gist permite compartir fragmentos de código o archivos en GitHub. Puede ser público o secreto. Cualquiera que tenga la URL de un gist secreto puede verlo.
 </details>
 
 <details>
