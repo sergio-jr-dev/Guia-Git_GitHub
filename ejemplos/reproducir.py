@@ -72,6 +72,18 @@ def ejecutar(carpeta):
     demo.git(ana, "log", "--decorate", "-2", titulo="Historial detallado")
     demo.git(ana, "log", "--oneline", "--decorate", "-2", titulo="Historial abreviado")
 
+    commit_original = demo.git(ana, "rev-parse", "HEAD")
+    demo.git(ana, "reset", "--hard", "HEAD~1", titulo="Retroceder al primer commit")
+    demo.git(ana, "log", "--oneline", titulo="Historial de la rama tras el reset")
+    demo.git(ana, "reflog", "-3", titulo="Localizar el commit anterior al reset")
+    commit_rescatado = demo.git(ana, "rev-parse", "--short", "HEAD@{1}")
+    demo.git(ana, "branch", "rescate", commit_rescatado, titulo="Crear la rama de rescate")
+    demo.git(ana, "show", "rescate:materiales.txt", titulo="Comprobar el contenido rescatado")
+    demo.git(ana, "merge", "--ff-only", "rescate", titulo="Recuperar el commit en main")
+    if demo.git(ana, "rev-parse", "HEAD") != commit_original:
+        raise RuntimeError("La rama main no volvió al commit anterior al reset.")
+    demo.git(ana, "branch", "-d", "rescate")
+
     demo.git(".", "init", "--bare", "-b", "main", "remoto.git")
     demo.git(ana, "remote", "add", "origin", "../remoto.git")
     demo.git(ana, "remote", "-v", titulo="Listar los remotos")

@@ -578,13 +578,57 @@ git reset --soft HEAD~1
 git reset --mixed HEAD~1
 ```
 
-**--hard:** Mueve el puntero de la rama y sobrescribe el índice y el directorio de trabajo con el contenido del commit elegido. Antes de usarlo, comprueba los cambios locales que podrías perder.
+**--hard:** Mueve el puntero de la rama y sobrescribe el índice y el directorio de trabajo con el contenido del commit elegido.
+
+> [!CAUTION]
+> Reserva `git reset --hard` para cuando necesites mover la rama y descartar cambios locales deliberadamente. Antes, revisa `git status` y guarda lo que quieras conservar. Haz este ejercicio en el repositorio de práctica, con el directorio de trabajo limpio y los dos commits del ejemplo anterior.
 
 ```bash
 git reset --hard HEAD~1
 ```
 
-Para retroceder dos commits, usa `HEAD~2`.
+**Recuperar un commit con `git reflog`.** Después del reset, `main` apunta al primer commit y `git log --oneline` solo muestra el que añadió el horario. El reflog registra los movimientos de las referencias en tu copia local. Úsalo para localizar el commit al que apuntaba `HEAD` antes del reset.
+
+```bash
+git reflog -3
+```
+
+```text
+41be3ec HEAD@{0}: reset: moving to HEAD~1
+10df5a9 HEAD@{1}: commit: Añade la lista de materiales
+41be3ec HEAD@{2}: commit (initial): Añade el horario del taller
+```
+
+En esta ejecución, `10df5a9` es el commit que queremos recuperar. Usa el hash correspondiente de tu salida para crear una rama de rescate y comprobar qué contiene el archivo.
+
+```bash
+git branch rescate 10df5a9
+git show rescate:materiales.txt
+```
+
+```text
+Cuaderno
+```
+
+Al consultar el reflog y crear la rama de rescate, `main` se queda donde estaba. Si quieres reincorporar el commit a `main`, ejecuta desde esa rama:
+
+```bash
+git merge --ff-only rescate
+```
+
+```text
+Updating 41be3ec..10df5a9
+Fast-forward
+ materiales.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 materiales.txt
+```
+
+Una vez recuperado el commit en `main`, puedes borrar la rama temporal con `git branch -d rescate` antes de seguir con la práctica.
+
+El reflog permite localizar commits que aún están disponibles en tu copia. Los cambios sin commit que descartó el reset quedan fuera de ese registro.
+
+Si tu rama tiene al menos tres commits, puedes usar `HEAD~2` para retroceder dos.
 
 ```bash
 git reset --soft HEAD~2
