@@ -643,6 +643,63 @@ git revert HASH
 
 [⬆️ Volver a inicio](#introducción)
 
+#### Renombrar y borrar archivos
+
+Desde `guia-git-practica`, crea un repositorio separado para este ejercicio y guarda un borrador de partida.
+
+```bash
+git init -b main ../practica-archivos
+cd ../practica-archivos
+printf 'Borrador del taller\n' > borrador.txt
+git add -- borrador.txt
+git commit -m "Añade un borrador de práctica"
+```
+
+**Renombrar con `git mv`.** Cambia el nombre del archivo y prepara el renombrado para el próximo commit. También puedes indicar una ruta de destino para mover el archivo a otra carpeta existente.
+
+```bash
+git mv -- borrador.txt notas-taller.txt
+git status --short
+```
+
+```text
+R  borrador.txt -> notas-taller.txt
+```
+
+La `R` indica que el cambio de nombre está preparado. Confírmalo antes de continuar.
+
+```bash
+git commit -m "Renombra el borrador del taller"
+```
+
+**Borrar con `git rm`.** Elimina el archivo del disco y prepara su borrado para el próximo commit. Si quieres conservar la copia local y dejar de versionarla, usa [`git rm --cached`](#dejar-de-hacer-seguimiento).
+
+```bash
+git rm -- notas-taller.txt
+git status --short
+```
+
+```text
+rm 'notas-taller.txt'
+D  notas-taller.txt
+```
+
+La `D` indica que el borrado está preparado. Confírmalo y revisa los dos commits.
+
+```bash
+git commit -m "Elimina las notas del taller"
+git log --oneline -2
+```
+
+```text
+5ba42a6 Elimina las notas del taller
+0ea282c Renombra el borrador del taller
+```
+
+Vuelve a `guia-git-practica` con `cd -` antes de continuar con el repositorio remoto.
+
+[⬆️ Volver a inicio](#introducción)
+
 ### Repositorio remoto (GitHub)
 
 Hasta aquí tienes una copia local de `guia-git-practica` con dos commits. Usa un repositorio de práctica de tu cuenta para subirlos y probar la sincronización. Si ejecutaste el script de la introducción, su archivo `salidas.md` muestra cómo se comportan estas operaciones con un remoto local.

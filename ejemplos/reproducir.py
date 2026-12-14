@@ -51,6 +51,25 @@ class Demostracion:
         self.git(repo, "config", "user.email", correo)
 
 
+def practicar_renombrado_y_borrado(demo):
+    repo = "practica-archivos"
+    (demo.carpeta / repo).mkdir()
+    demo.git(repo, "init", "-b", "main")
+    demo.identidad(repo, "Ana Demo", "ana@example.com")
+    demo.escribir(repo, "borrador.txt", "Borrador del taller")
+    demo.git(repo, "add", "--", "borrador.txt")
+    demo.git(repo, "commit", "-m", "Añade un borrador de práctica")
+
+    demo.git(repo, "mv", "--", "borrador.txt", "notas-taller.txt", titulo="Renombrar el borrador")
+    demo.git(repo, "status", "--short", titulo="Renombrado preparado")
+    demo.git(repo, "commit", "-m", "Renombra el borrador del taller", titulo="Confirmar el renombrado")
+
+    demo.git(repo, "rm", "--", "notas-taller.txt", titulo="Eliminar el archivo renombrado")
+    demo.git(repo, "status", "--short", titulo="Borrado preparado")
+    demo.git(repo, "commit", "-m", "Elimina las notas del taller", titulo="Confirmar el borrado")
+    demo.git(repo, "log", "--oneline", "-2", titulo="Historial del renombrado y el borrado")
+
+
 def ejecutar(carpeta):
     demo = Demostracion(carpeta)
     ana = "guia-git-practica"
@@ -83,6 +102,8 @@ def ejecutar(carpeta):
     if demo.git(ana, "rev-parse", "HEAD") != commit_original:
         raise RuntimeError("La rama main no volvió al commit anterior al reset.")
     demo.git(ana, "branch", "-d", "rescate")
+
+    practicar_renombrado_y_borrado(demo)
 
     demo.git(".", "init", "--bare", "-b", "main", "remoto.git")
     demo.git(ana, "remote", "add", "origin", "../remoto.git")
