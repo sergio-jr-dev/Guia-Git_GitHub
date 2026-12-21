@@ -456,6 +456,52 @@ On branch main
 nothing to commit, working tree clean
 ```
 
+**Revisar los cambios con `git diff`.** Cambia el horario de las 09:00 a las 10:00 y revisa el archivo antes de prepararlo.
+
+```bash
+printf 'Horario: 10:00\n' > notas.txt
+git diff -- notas.txt
+git diff --staged -- notas.txt
+```
+
+```diff
+diff --git a/notas.txt b/notas.txt
+index 96b5201..9b6f558 100644
+--- a/notas.txt
++++ b/notas.txt
+@@ -1 +1 @@
+-Horario: 09:00
++Horario: 10:00
+```
+
+`git diff` compara el archivo de trabajo con el área de preparación. La línea con `-` muestra el horario anterior y la línea con `+`, el nuevo. En este punto, `git diff --staged` no muestra nada porque el área de preparación coincide con el último commit.
+
+Prepara el cambio y repite las dos comparaciones.
+
+```bash
+git add -- notas.txt
+git diff -- notas.txt
+git diff --staged -- notas.txt
+```
+
+```diff
+diff --git a/notas.txt b/notas.txt
+index 96b5201..9b6f558 100644
+--- a/notas.txt
++++ b/notas.txt
+@@ -1 +1 @@
+-Horario: 09:00
++Horario: 10:00
+```
+
+Ahora `git diff` no muestra nada porque el archivo de trabajo coincide con el área de preparación. `git diff --staged` compara el área de preparación con el último commit y muestra el cambio que vas a guardar.
+
+Para seguir con la práctica desde las 09:00, descarta este cambio de ejemplo y restaura `notas.txt` desde el último commit en ambas ubicaciones.
+
+```bash
+git restore --source=HEAD --staged --worktree -- notas.txt
+```
+
 Añade un segundo commit para tener un historial con dos versiones:
 
 ```bash
