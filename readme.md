@@ -736,6 +736,36 @@ branch 'main' set up to track 'origin/main'.
 
 `-u` vincula la rama local `main` con `origin/main`. En el resto del ejercicio podrás usar `git push` y `git pull` desde esa rama.
 
+#### Marcar una versión con git tag
+
+Una etiqueta permite identificar un commit concreto, por ejemplo el de una versión del proyecto. La rama seguirá avanzando con cada commit y la etiqueta seguirá señalando el commit que elegiste.
+
+Desde `main`, justo después del primer envío del taller, crea la etiqueta `v1.0.0` y comprueba que aparece en la lista.
+
+```bash
+git tag -a v1.0.0 -m "Primera versión del taller"
+git tag --list
+```
+
+```text
+v1.0.0
+```
+
+`-a` crea una etiqueta anotada, con el nombre de quien la creó, la fecha y el mensaje indicado con `-m`. Usa `git show --no-patch v1.0.0` para ver esos datos y el commit asociado. Para una marca sencilla basta con `git tag hito-local`, que crea una etiqueta ligera en el commit actual.
+
+La etiqueta se crea en tu copia local. Para publicar solo esta etiqueta en el remoto de práctica, ejecuta:
+
+```bash
+git push origin tag v1.0.0
+```
+
+```text
+To ../remoto.git
+ * [new tag]         v1.0.0 -> v1.0.0
+```
+
+En un repositorio de GitHub, puedes consultar la etiqueta publicada en **Tags**.
+
 #### Clonar el repositorio
 
 En un repositorio con contenido, pulsa el botón verde **Code** junto a **Add file**. Elige **HTTPS** o **SSH** y usa el icono de copia junto a la URL. Ejecuta el comando desde la carpeta donde quieras crear la segunda copia:
