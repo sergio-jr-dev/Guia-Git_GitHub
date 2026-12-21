@@ -98,6 +98,8 @@ def ejecutar(carpeta):
     demo.git(ana, "commit", "-m", "Añade la lista de materiales")
     demo.git(ana, "log", "--decorate", "-2", titulo="Historial detallado")
     demo.git(ana, "log", "--oneline", "--decorate", "-2", titulo="Historial abreviado")
+    commit_materiales = demo.git(ana, "rev-parse", "--short", "HEAD")
+    demo.git(ana, "show", commit_materiales, titulo="Ver los cambios de un commit")
 
     commit_original = demo.git(ana, "rev-parse", "HEAD")
     demo.git(ana, "reset", "--hard", "HEAD~1", titulo="Retroceder al primer commit")

@@ -575,6 +575,34 @@ Añade `--graph` cuando quieras ver cómo se bifurcan y se unen las ramas. Si el
 
 [⬆️ Volver a inicio](#introducción)
 
+#### Ver los cambios de un commit con git show
+
+En el historial anterior, busca el commit «Añade la lista de materiales». Pasa su hash a `git show` para ver el mensaje y los cambios que guardó. Si en tu historial aparece otro hash, usa el de tu copia.
+
+```bash
+git show 10df5a9
+```
+
+```text
+commit 10df5a908f0fbb0b07a62f69ca9939ffc82ba89e
+Author: Ana Demo <ana@example.com>
+Date:   Thu Jan 1 10:00:00 2026 +0000
+
+    Añade la lista de materiales
+
+diff --git a/materiales.txt b/materiales.txt
+new file mode 100644
+index 0000000..34683c8
+--- /dev/null
++++ b/materiales.txt
+@@ -0,0 +1 @@
++Cuaderno
+```
+
+La línea `new file mode` indica que el commit añadió `materiales.txt`. El prefijo `+` en `+Cuaderno` señala la línea incorporada. Git usa el mismo formato de diff que viste al revisar cambios antes de confirmar.
+
+[⬆️ Volver a inicio](#introducción)
+
 #### Revertir cambios
 
 Es posible que no todos los commits que hayas creado sean correctos, por lo que Git nos ofrece diversas formas de revertirlos según la situación.
